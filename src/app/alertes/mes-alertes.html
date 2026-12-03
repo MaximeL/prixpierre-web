@@ -155,6 +155,59 @@
         }
       </tbody>
     </table>
+
+    @if (groupe(); as g) {
+      <h3>Mon groupe : {{ g.nom }}</h3>
+      <p class="compteur">
+        Chaque code postal est attribué à une seule agence du groupe, qui seule reçoit les alertes
+        de ce secteur. Un code postal libre revient à la première agence qui l'ajoute à ses
+        critères.
+      </p>
+      <div class="colonnes">
+        <table>
+          <thead>
+            <tr>
+              <th>Code postal</th>
+              <th>Agence attributaire</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of g.secteurs; track s.codePostal) {
+              <tr>
+                <td>{{ s.codePostal }}</td>
+                <td>
+                  <select (change)="attribuer(s.codePostal, $any($event.target).value)">
+                    @for (ag of g.agences; track ag.id) {
+                      <option [value]="ag.id" [selected]="ag.id === s.idAgence">
+                        {{ ag.nom }}
+                      </option>
+                    }
+                  </select>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <table>
+          <thead>
+            <tr>
+              <th>Agence</th>
+              <th class="nombre">Alertes</th>
+              <th class="nombre">Non lues</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ag of g.agences; track ag.id) {
+              <tr>
+                <td>{{ ag.nom }}</td>
+                <td class="nombre">{{ nbAlertes(ag.id, false) }}</td>
+                <td class="nombre">{{ nbAlertes(ag.id, true) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
   } @else {
     <p>Choisissez votre agence pour gérer vos alertes.</p>
   }

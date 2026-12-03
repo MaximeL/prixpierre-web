@@ -41,6 +41,22 @@ export class MesAlertes {
     toObservable(this.cle).pipe(switchMap(({ id }) => (id ? this.service.criteres(id) : of([])))),
     { initialValue: [] },
   );
+  private readonly cleGroupe = computed(() => ({
+    groupeId: this.detail()?.groupeId,
+    version: this.courante.version(),
+  }));
+  /** Groupe de l'agence (multi-sites ou réseau), absent pour une agence indépendante. */
+  protected readonly groupe = toSignal(
+    toObservable(this.cleGroupe).pipe(
+      switchMap(({ groupeId }) => (groupeId ? this.service.groupe(groupeId) : of(undefined))),
+    ),
+  );
+  protected readonly alertesDuGroupe = toSignal(
+    toObservable(this.cleGroupe).pipe(
+      switchMap(({ groupeId }) => (groupeId ? this.service.alertesDuGroupe(groupeId) : of([]))),
+    ),
+    { initialValue: [] },
+  );
   protected readonly alertes = toSignal(
     toObservable(this.cle).pipe(switchMap(({ id }) => (id ? this.service.alertes(id) : of([])))),
     { initialValue: [] },
@@ -100,6 +116,21 @@ export class MesAlertes {
       );
       this.courante.rafraichir();
     });
+  }
+
+  protected nbAlertes(idAgence: string, nonLuesSeulement: boolean): number {
+    return this.alertesDuGroupe().filter(
+      (a) => a.idAgence === idAgence && (!nonLuesSeulement || !a.dateOuverture),
+    ).length;
+  }
+
+  protected attribuer(codePostal: string, idAgence: string): void {
+    const groupe = this.groupe();
+    if (groupe) {
+      this.service
+        .attribuer(groupe.id, codePostal, idAgence)
+        .subscribe(() => this.courante.rafraichir());
+    }
   }
 
   protected ouvrir(idAlerte: number, idAnnonce: string): void {

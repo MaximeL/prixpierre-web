@@ -1,7 +1,15 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Agence, Alerte, CritereAlerte, ModeEnvoi, ResultatGeneration } from './alerte';
+import {
+  Agence,
+  Alerte,
+  AlerteDuGroupe,
+  CritereAlerte,
+  Groupe,
+  ModeEnvoi,
+  ResultatGeneration,
+} from './alerte';
 
 @Injectable({ providedIn: 'root' })
 export class AlerteService {
@@ -50,5 +58,20 @@ export class AlerteService {
 
   generer(): Observable<ResultatGeneration> {
     return this.http.post<ResultatGeneration>('/api/alertes/generer', null);
+  }
+
+  groupe(id: string): Observable<Groupe> {
+    return this.http.get<Groupe>(`/api/groupes/${encodeURIComponent(id)}`);
+  }
+
+  alertesDuGroupe(id: string): Observable<AlerteDuGroupe[]> {
+    return this.http.get<AlerteDuGroupe[]>(`/api/groupes/${encodeURIComponent(id)}/alertes`);
+  }
+
+  attribuer(idGroupe: string, codePostal: string, idAgence: string): Observable<Groupe> {
+    return this.http.put<Groupe>(
+      `/api/groupes/${encodeURIComponent(idGroupe)}/secteurs/${codePostal}`,
+      { idAgence },
+    );
   }
 }

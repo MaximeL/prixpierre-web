@@ -80,4 +80,19 @@ describe('AlerteService', () => {
       }),
     ).toMatch(/^31300, jusqu'à 1\s000\s000 €$/);
   });
+
+  it('récupère un groupe et ses alertes', () => {
+    service.groupe('GR-BUSCA').subscribe();
+    http.expectOne('/api/groupes/GR-BUSCA').flush({});
+    service.alertesDuGroupe('GR-BUSCA').subscribe();
+    http.expectOne('/api/groupes/GR-BUSCA/alertes').flush([]);
+  });
+
+  it('attribue un code postal à une agence du groupe', () => {
+    service.attribuer('GR-BUSCA', '31300', 'AG-1005').subscribe();
+    const requete = http.expectOne('/api/groupes/GR-BUSCA/secteurs/31300');
+    expect(requete.request.method).toBe('PUT');
+    expect(requete.request.body).toEqual({ idAgence: 'AG-1005' });
+    requete.flush({});
+  });
 });

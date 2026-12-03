@@ -36,6 +36,27 @@ export interface Alerte {
   dateOuverture: string | null;
 }
 
+/** Code postal attribué à une agence d'un groupe : elle seule reçoit les alertes de ce secteur. */
+export interface AttributionSecteur {
+  codePostal: string;
+  idAgence: string;
+  nomAgence: string;
+}
+
+/** Groupe multi-sites ou réseau, renvoyé par `/groupes/{id}`. */
+export interface Groupe {
+  id: string;
+  nom: string;
+  agences: Agence[];
+  secteurs: AttributionSecteur[];
+}
+
+/** Alerte d'une agence du groupe, renvoyée par `/groupes/{id}/alertes`. */
+export interface AlerteDuGroupe extends Alerte {
+  idAgence: string;
+  nomAgence: string;
+}
+
 /** Bilan renvoyé par `/alertes/generer`. */
 export interface ResultatGeneration {
   nbAlertesCreees: number;

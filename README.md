@@ -24,7 +24,7 @@ npm test       # tests unitaires
 | `/annonces/:id` | Détail d'une annonce, avec l'historique de ses prix |
 | `/baisses` | Dernières baisses de prix, filtrables par ville, code postal, type de bien, surface et budget |
 | `/tableau-de-bord` | Baisses de prix par code postal sur une période |
-| `/alertes` | Alerte prix : critères de l'agence, mode d'envoi des e-mails et alertes reçues |
+| `/alertes` | Alerte prix : critères de l'agence, mode d'envoi des e-mails et alertes reçues ; pour une agence d'un groupe multi-sites, attribution des codes postaux entre agences et alertes par agence |
 
 Les annonces dont le prix a baissé portent un badge dans la liste. L'en-tête affiche le nombre d'alertes non lues de l'agence choisie sur `/alertes` (pas de connexion pour le pilote : le choix est gardé dans le navigateur).
 
