@@ -2,17 +2,51 @@
 
 @if (annonce(); as a) {
   <article>
-    <h2>{{ a.typeBien }} {{ a.nbPieces }} pièces, {{ a.surface | number: '1.0-1' }} m² à {{ a.ville }}</h2>
-    <p class="prix">{{ a.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}
+    <h2>
+      {{ a.typeBien }} {{ a.nbPieces }} pièces, {{ a.surface | number: '1.0-1' }} m² à {{ a.ville }}
+    </h2>
+    <p class="prix">
+      {{ a.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}
       <span>soit {{ prixAuM2(a) | currency: 'EUR' : 'symbol' : '1.0-0' }} / m²</span>
     </p>
     <dl>
-      <dt>Référence</dt><dd>{{ a.id }}</dd>
-      <dt>Code postal</dt><dd>{{ a.codePostal }}</dd>
-      <dt>Étage</dt><dd>{{ a.etage ?? 'non renseigné' }}</dd>
-      <dt>Publiée le</dt><dd>{{ a.datePublication }}</dd>
+      <dt>Référence</dt>
+      <dd>{{ a.id }}</dd>
+      <dt>Code postal</dt>
+      <dd>{{ a.codePostal }}</dd>
+      <dt>Étage</dt>
+      <dd>{{ a.etage ?? 'non renseigné' }}</dd>
+      <dt>Publiée le</dt>
+      <dd>{{ a.datePublication }}</dd>
     </dl>
     <p>{{ a.description }}</p>
+
+    @if (historique().length > 1) {
+      <h3>Historique des prix</h3>
+      <table class="historique">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th class="nombre">Prix</th>
+            <th class="nombre">Écart</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ligne of historique(); track ligne.dateChangement; let premier = $first) {
+            <tr>
+              <td>{{ ligne.dateChangement }}{{ premier ? ' (publication)' : '' }}</td>
+              <td class="nombre">{{ ligne.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
+              <td class="nombre" [class.baisse]="(ligne.ecart ?? 0) < 0">
+                @if (ligne.ecart !== null) {
+                  {{ ligne.ecart | currency: 'EUR' : 'symbol' : '1.0-0' }}
+                  ({{ ligne.ecartPourcent | number: '1.1-1' }} %)
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
   </article>
 } @else {
   <p>Chargement de l'annonce...</p>

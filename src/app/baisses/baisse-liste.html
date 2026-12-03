@@ -1,0 +1,88 @@
+<section>
+  <h2>Dernières baisses de prix</h2>
+  <div class="filtres">
+    <label>
+      Ville
+      <select
+        [value]="filtre().ville ?? ''"
+        (change)="modifier('ville', $any($event.target).value)"
+      >
+        <option value="">Toutes</option>
+        @for (v of villes(); track v) {
+          <option [value]="v">{{ v }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Code postal
+      <select
+        [value]="filtre().codePostal ?? ''"
+        (change)="modifier('codePostal', $any($event.target).value)"
+      >
+        <option value="">Tous</option>
+        @for (s of codesPostaux(); track s.codePostal) {
+          <option [value]="s.codePostal">{{ s.codePostal }} ({{ s.ville }})</option>
+        }
+      </select>
+    </label>
+    <label>
+      Bien
+      <select (change)="modifier('typeBien', $any($event.target).value)">
+        <option value="">Tous</option>
+        <option value="appartement">Appartement</option>
+        <option value="maison">Maison</option>
+      </select>
+    </label>
+    <label>
+      Surface min.
+      <input type="number" min="0" (change)="modifier('surfaceMin', $any($event.target).value)" />
+    </label>
+    <label>
+      Surface max.
+      <input type="number" min="0" (change)="modifier('surfaceMax', $any($event.target).value)" />
+    </label>
+    <label>
+      Budget max.
+      <input
+        type="number"
+        min="0"
+        step="1000"
+        (change)="modifier('prixMax', $any($event.target).value)"
+      />
+    </label>
+    <span class="compteur">{{ baisses().length }} baisses</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Ville</th>
+        <th>Bien</th>
+        <th class="nombre">Surface</th>
+        <th class="nombre">Ancien prix</th>
+        <th class="nombre">Nouveau prix</th>
+        <th class="nombre">Écart</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (b of baisses(); track b.idAnnonce + b.dateChangement) {
+        <tr>
+          <td>{{ b.dateChangement }}</td>
+          <td>{{ b.ville }} ({{ b.codePostal }})</td>
+          <td>
+            <a [routerLink]="['/annonces', b.idAnnonce]">{{ b.typeBien }} {{ b.idAnnonce }}</a>
+          </td>
+          <td class="nombre">{{ b.surface | number: '1.0-1' }} m²</td>
+          <td class="nombre">{{ b.ancienPrix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
+          <td class="nombre">{{ b.nouveauPrix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
+          <td class="nombre baisse">{{ b.ecartPourcent | number: '1.1-1' }} %</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7">Aucune baisse ne correspond à ces critères.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

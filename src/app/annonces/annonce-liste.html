@@ -3,7 +3,7 @@
     <label for="ville">Ville</label>
     <select id="ville" [value]="ville()" (change)="ville.set($any($event.target).value)">
       <option value="">Toutes</option>
-      @for (v of villes; track v) {
+      @for (v of villes(); track v) {
         <option [value]="v">{{ v }}</option>
       }
     </select>
@@ -25,14 +25,23 @@
       @for (annonce of annonces(); track annonce.id) {
         <tr>
           <td>{{ annonce.ville }} ({{ annonce.codePostal }})</td>
-          <td><a [routerLink]="['/annonces', annonce.id]">{{ annonce.typeBien }} {{ annonce.nbPieces }} p.</a></td>
+          <td>
+            <a [routerLink]="['/annonces', annonce.id]"
+              >{{ annonce.typeBien }} {{ annonce.nbPieces }} p.</a
+            >
+            @if (enBaisse().has(annonce.id)) {
+              <span class="badge-baisse">Prix en baisse</span>
+            }
+          </td>
           <td class="nombre">{{ annonce.surface | number: '1.0-1' }} m²</td>
           <td class="nombre">{{ annonce.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
           <td class="nombre">{{ prixAuM2(annonce) | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
           <td>{{ annonce.datePublication }}</td>
         </tr>
       } @empty {
-        <tr><td colspan="6">Aucune annonce. L'API est-elle lancée sur le port 8080 ?</td></tr>
+        <tr>
+          <td colspan="6">Aucune annonce. L'API est-elle lancée sur le port 8080 ?</td>
+        </tr>
       }
     </tbody>
   </table>

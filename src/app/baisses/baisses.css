@@ -1,0 +1,4 @@
+.filtres { flex-wrap: wrap; }
+.filtres label { display: flex; gap: 0.4rem; align-items: center; }
+.filtres input { width: 7rem; }
+.barre { display: inline-block; height: 0.8rem; margin-right: 0.4rem; background: #88d0cf; vertical-align: middle; }

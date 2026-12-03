@@ -1,0 +1,32 @@
+.colonnes {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.criteres {
+  padding-left: 1.2rem;
+}
+.criteres li {
+  margin-bottom: 0.3rem;
+}
+.choix {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.lien {
+  background: none;
+  border: none;
+  color: #113454;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.erreur {
+  color: #b42318;
+}
+.non-lue td {
+  font-weight: 600;
+}
+.non-lue td:first-child {
+  border-left: 3px solid #88d0cf;
+}
