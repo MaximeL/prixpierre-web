@@ -1,0 +1,50 @@
+<section>
+  <h2>Baisses de prix par secteur</h2>
+  <div class="filtres">
+    <label>
+      Période
+      <select [value]="jours()" (change)="jours.set(+$any($event.target).value)">
+        @for (p of periodes; track p.jours) {
+          <option [value]="p.jours">{{ p.libelle }}</option>
+        }
+      </select>
+    </label>
+    <span class="compteur">{{ totalBaisses() }} baisses au total</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Secteur</th>
+        <th class="nombre">Annonces</th>
+        <th class="nombre">Annonces en baisse</th>
+        <th>Baisses</th>
+        <th class="nombre">Baisse moyenne</th>
+        <th class="nombre">Baisse médiane</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of statistiques(); track s.codePostal) {
+        <tr>
+          <td>{{ s.codePostal }} ({{ s.ville }})</td>
+          <td class="nombre">{{ s.nbAnnonces }}</td>
+          <td class="nombre">{{ s.nbAnnoncesEnBaisse }}</td>
+          <td>
+            <span class="barre" [style.width.%]="(s.nbBaisses / maxBaisses()) * 80"></span>
+            {{ s.nbBaisses }}
+          </td>
+          <td class="nombre baisse">
+            @if (s.baisseMoyennePourcent !== null) {
+              {{ s.baisseMoyennePourcent | number: '1.1-1' }} %
+            }
+          </td>
+          <td class="nombre baisse">
+            @if (s.baisseMedianePourcent !== null) {
+              {{ s.baisseMedianePourcent | number: '1.1-1' }} %
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

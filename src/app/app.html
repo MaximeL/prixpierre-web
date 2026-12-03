@@ -1,6 +1,13 @@
 <header>
   <h1>PrixPierre</h1>
   <span>Données immobilières (produit fictif)</span>
+  <nav>
+    <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }"
+      >Annonces</a
+    >
+    <a routerLink="/baisses" routerLinkActive="actif">Baisses de prix</a>
+    <a routerLink="/tableau-de-bord" routerLinkActive="actif">Tableau de bord</a>
+  </nav>
 </header>
 <main>
   <router-outlet />
