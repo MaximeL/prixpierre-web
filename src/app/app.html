@@ -7,6 +7,12 @@
     >
     <a routerLink="/baisses" routerLinkActive="actif">Baisses de prix</a>
     <a routerLink="/tableau-de-bord" routerLinkActive="actif">Tableau de bord</a>
+    <a routerLink="/alertes" routerLinkActive="actif">
+      Mes alertes
+      @if (agence.nbNonLues() > 0) {
+        <span class="pastille">{{ agence.nbNonLues() }}</span>
+      }
+    </a>
   </nav>
 </header>
 <main>

@@ -3,5 +3,6 @@ header h1 { margin: 0; font-weight: 300; }
 header span { color: #88d0cf; }
 nav { display: flex; gap: 1rem; margin-left: auto; }
 nav a { color: #fbfaf7; text-decoration: none; }
+nav .pastille { display: inline-block; min-width: 1.2rem; margin-left: 0.3rem; padding: 0 0.3rem; border-radius: 0.6rem; background: #b42318; color: #fff; font-size: 0.8rem; text-align: center; }
 nav a.actif { border-bottom: 2px solid #88d0cf; }
 main { padding: 1.5rem 2rem; }

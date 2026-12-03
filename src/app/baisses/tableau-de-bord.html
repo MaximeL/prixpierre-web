@@ -5,7 +5,7 @@
       Période
       <select [value]="jours()" (change)="jours.set(+$any($event.target).value)">
         @for (p of periodes; track p.jours) {
-          <option [value]="p.jours">{{ p.libelle }}</option>
+          <option [value]="p.jours" [selected]="p.jours === jours()">{{ p.libelle }}</option>
         }
       </select>
     </label>

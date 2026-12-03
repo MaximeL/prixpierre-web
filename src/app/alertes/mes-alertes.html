@@ -1,0 +1,161 @@
+<section>
+  <h2>Mes alertes de baisse de prix</h2>
+  <div class="filtres">
+    <label>
+      Agence
+      <select [value]="courante.id()" (change)="choisirAgence($any($event.target).value)">
+        <option value="">Choisir une agence</option>
+        @for (a of agences(); track a.id) {
+          <option [value]="a.id" [selected]="a.id === courante.id()">
+            {{ a.nom }} ({{ a.ville }})
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (agence(); as a) {
+    <div class="colonnes">
+      <div>
+        <h3>Mes critères</h3>
+        <ul class="criteres">
+          @for (c of criteres(); track c.id) {
+            <li>
+              {{ decrireCritere(c) }}
+              <button type="button" class="lien" (click)="supprimerCritere(c)">Supprimer</button>
+            </li>
+          } @empty {
+            <li>Aucun critère : vous ne recevez pas d'alerte.</li>
+          }
+        </ul>
+
+        <form class="filtres" (submit)="$event.preventDefault(); ajouterCritere()">
+          <label>
+            Code postal
+            <select
+              required
+              [value]="nouveau().codePostal"
+              (change)="modifierNouveau('codePostal', $any($event.target).value)"
+            >
+              <option value="">Choisir</option>
+              @for (s of secteurs(); track s.codePostal) {
+                <option [value]="s.codePostal">{{ s.codePostal }} ({{ s.ville }})</option>
+              }
+            </select>
+          </label>
+          <label>
+            Bien
+            <select
+              [value]="nouveau().typeBien ?? ''"
+              (change)="modifierNouveau('typeBien', $any($event.target).value)"
+            >
+              <option value="">Tous</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+            </select>
+          </label>
+          <label>
+            Surface min.
+            <input
+              type="number"
+              min="0"
+              [value]="nouveau().surfaceMin ?? ''"
+              (change)="modifierNouveau('surfaceMin', $any($event.target).value)"
+            />
+          </label>
+          <label>
+            Surface max.
+            <input
+              type="number"
+              min="0"
+              [value]="nouveau().surfaceMax ?? ''"
+              (change)="modifierNouveau('surfaceMax', $any($event.target).value)"
+            />
+          </label>
+          <label>
+            Budget max.
+            <input
+              type="number"
+              min="0"
+              step="1000"
+              [value]="nouveau().prixMax ?? ''"
+              (change)="modifierNouveau('prixMax', $any($event.target).value)"
+            />
+          </label>
+          <button type="submit" [disabled]="!nouveau().codePostal">Ajouter</button>
+        </form>
+        @if (erreur()) {
+          <p class="erreur">{{ erreur() }}</p>
+        }
+      </div>
+
+      <div>
+        <h3>Envoi par e-mail à {{ a.email }}</h3>
+        <label class="choix">
+          <input
+            type="radio"
+            name="modeEnvoi"
+            [checked]="modeEnvoi() === 'immediat'"
+            (change)="changerModeEnvoi('immediat')"
+          />
+          Une alerte à chaque baisse
+        </label>
+        <label class="choix">
+          <input
+            type="radio"
+            name="modeEnvoi"
+            [checked]="modeEnvoi() === 'quotidien'"
+            (change)="changerModeEnvoi('quotidien')"
+          />
+          Un récapitulatif chaque matin
+        </label>
+      </div>
+    </div>
+
+    <div class="filtres">
+      <h3>Alertes reçues</h3>
+      <button type="button" (click)="rechercherBaisses()">Rechercher les nouvelles baisses</button>
+      @if (message()) {
+        <span class="compteur">{{ message() }}</span>
+      }
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Baisse du</th>
+          <th>Bien</th>
+          <th class="nombre">Ancien prix</th>
+          <th class="nombre">Nouveau prix</th>
+          <th class="nombre">Écart</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (al of alertes(); track al.id) {
+          <tr [class.non-lue]="!al.dateOuverture">
+            <td>{{ al.dateChangement }}</td>
+            <td>
+              {{ al.typeBien }} {{ al.surface | number: '1.0-1' }} m² à {{ al.ville }} ({{
+                al.codePostal
+              }})
+            </td>
+            <td class="nombre">{{ al.ancienPrix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
+            <td class="nombre">{{ al.nouveauPrix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
+            <td class="nombre baisse">{{ al.ecartPourcent | number: '1.1-1' }} %</td>
+            <td>
+              <button type="button" class="lien" (click)="ouvrir(al.id, al.idAnnonce)">
+                {{ al.dateOuverture ? 'Revoir' : 'Ouvrir' }}
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">Aucune alerte pour l'instant.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>Choisissez votre agence pour gérer vos alertes.</p>
+  }
+</section>
